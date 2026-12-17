@@ -9,6 +9,9 @@
     lang: "meros_lang",
     cart: "meros_cart",
     userItems: "meros_user_items",
+    users: "meros_users",
+    currentUser: "meros_current_user",
+    authSeen: "meros_auth_seen",
   };
 
   /* ------------------------------------------------------------------------
@@ -138,6 +141,37 @@
       toastCheckoutSuccess: "Buyurtmangiz qabul qilindi! Tez orada siz bilan bog‘lanamiz.",
       toastClearedListings: "Siz qo‘shgan e'lonlar tozalandi",
       userListingsCount: (n) => `Siz joylashtirgan ${n} ta buyum hozir katalogda ko‘rinmoqda.`,
+      authNavBtn: "Kirish",
+      authWelcomeTitle: "Meros platformasiga xush kelibsiz",
+      authWelcomeSub:
+        "Tarixiy buyumlarni xarid qilish yoki sotish uchun ro‘yxatdan o‘ting yoxud hisobingizga kiring.",
+      authContinueBtn: "Platformaga o‘tish",
+      authLogoutBtn: "Hisobdan chiqish",
+      tabRegister: "Ro‘yxatdan o‘tish",
+      tabLogin: "Kirish",
+      regNameLabel: "Ism va familiya *",
+      regNamePh: "Masalan: Dilnoza Karimova",
+      regContactLabel: "Telefon yoki Email *",
+      regContactPh: "+998 90 123 45 67",
+      regPassLabel: "Parol *",
+      regPassPh: "Kamida 4 ta belgi",
+      regRoleLabel: "Maqsadingiz",
+      roleBoth: "Sotib olish va sotish",
+      roleBuyer: "Faqat sotib olish",
+      roleSeller: "Faqat sotish",
+      regSubmitBtn: "Ro‘yxatdan o‘tish",
+      loginContactLabel: "Telefon yoki Email *",
+      loginPassLabel: "Parol *",
+      loginPassPh: "Parolingizni kiriting",
+      loginSubmitBtn: "Tizimga kirish",
+      guestSkip: "Hozircha mehmon sifatida ko‘rish →",
+      toastRegRequired: "Iltimos, ism, telefon/email va parolni kiriting",
+      toastRegPassShort: "Parol kamida 4 ta belgidan iborat bo‘lishi kerak",
+      toastRegExists: "Bu telefon yoki email allaqachon ro‘yxatdan o‘tgan. Kirish bo‘limidan foydalaning.",
+      toastRegSuccess: "Tabriklaymiz! Ro‘yxatdan muvaffaqiyatli o‘tdingiz.",
+      toastLoginInvalid: "Telefon/email yoki parol noto‘g‘ri",
+      toastLoginSuccess: "Xush kelibsiz! Tizimga kirdingiz.",
+      toastLogoutSuccess: "Hisobingizdan chiqdingiz",
     },
     ru: {
       brandTag: "Маркетплейс исторических ценностей",
@@ -261,6 +295,37 @@
       toastCheckoutSuccess: "Заказ принят! Мы свяжемся с вами в ближайшее время.",
       toastClearedListings: "Добавленные вами объявления удалены",
       userListingsCount: (n) => `В каталоге сейчас отображается ${n} ваших объявлений.`,
+      authNavBtn: "Войти",
+      authWelcomeTitle: "Добро пожаловать на Meros",
+      authWelcomeSub:
+        "Зарегистрируйтесь или войдите в аккаунт, чтобы покупать и продавать исторические предметы.",
+      authContinueBtn: "Перейти на платформу",
+      authLogoutBtn: "Выйти из аккаунта",
+      tabRegister: "Регистрация",
+      tabLogin: "Вход",
+      regNameLabel: "Имя и фамилия *",
+      regNamePh: "Например: Дилноза Каримова",
+      regContactLabel: "Телефон или Email *",
+      regContactPh: "+998 90 123 45 67",
+      regPassLabel: "Пароль *",
+      regPassPh: "Минимум 4 символа",
+      regRoleLabel: "Ваша цель",
+      roleBoth: "Покупать и продавать",
+      roleBuyer: "Только покупать",
+      roleSeller: "Только продавать",
+      regSubmitBtn: "Зарегистрироваться",
+      loginContactLabel: "Телефон или Email *",
+      loginPassLabel: "Пароль *",
+      loginPassPh: "Введите пароль",
+      loginSubmitBtn: "Войти в систему",
+      guestSkip: "Продолжить как гость →",
+      toastRegRequired: "Пожалуйста, введите имя, телефон/email и пароль",
+      toastRegPassShort: "Пароль должен содержать минимум 4 символа",
+      toastRegExists: "Этот контакт уже зарегистрирован. Перейдите во вкладку «Вход».",
+      toastRegSuccess: "Поздравляем! Вы успешно зарегистрировались.",
+      toastLoginInvalid: "Неверный телефон/email или пароль",
+      toastLoginSuccess: "Добро пожаловать! Вы вошли в систему.",
+      toastLogoutSuccess: "Вы вышли из аккаунта",
     },
     en: {
       brandTag: "Historical Heritage Marketplace",
@@ -384,6 +449,37 @@
       toastCheckoutSuccess: "Order request received! We will contact you shortly.",
       toastClearedListings: "Your submitted listings have been cleared",
       userListingsCount: (n) => `You currently have ${n} submitted listing(s) visible in the catalog.`,
+      authNavBtn: "Sign In",
+      authWelcomeTitle: "Welcome to Meros",
+      authWelcomeSub:
+        "Register or sign in to buy and sell verified historical & cultural artifacts.",
+      authContinueBtn: "Continue to Platform",
+      authLogoutBtn: "Log Out",
+      tabRegister: "Register",
+      tabLogin: "Sign In",
+      regNameLabel: "Full Name *",
+      regNamePh: "e.g., Dilnoza Karimova",
+      regContactLabel: "Phone or Email *",
+      regContactPh: "+998 90 123 45 67",
+      regPassLabel: "Password *",
+      regPassPh: "At least 4 characters",
+      regRoleLabel: "Your Role",
+      roleBoth: "Buy & Sell",
+      roleBuyer: "Buy Only",
+      roleSeller: "Sell Only",
+      regSubmitBtn: "Create Account",
+      loginContactLabel: "Phone or Email *",
+      loginPassLabel: "Password *",
+      loginPassPh: "Enter your password",
+      loginSubmitBtn: "Sign In",
+      guestSkip: "Browse as guest for now →",
+      toastRegRequired: "Please fill in name, phone/email, and password",
+      toastRegPassShort: "Password must be at least 4 characters long",
+      toastRegExists: "This phone or email is already registered. Please sign in.",
+      toastRegSuccess: "Welcome! Your account has been created.",
+      toastLoginInvalid: "Incorrect phone/email or password",
+      toastLoginSuccess: "Welcome back! You are signed in.",
+      toastLogoutSuccess: "You have signed out",
     },
   };
 
@@ -430,18 +526,26 @@
       ceramics: `
         <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="rishtonPlate" cx="45%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="#F7F5EE"/>
-              <stop offset="65%" stop-color="#27798A"/>
-              <stop offset="100%" stop-color="#134552"/>
+            <radialGradient id="rishtonPlate" cx="42%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#FCFBF7"/>
+              <stop offset="48%" stop-color="#58A4B3"/>
+              <stop offset="82%" stop-color="#1E6677"/>
+              <stop offset="100%" stop-color="#113F4C"/>
+            </radialGradient>
+            <radialGradient id="glazeShine" cx="30%" cy="28%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
             </radialGradient>
           </defs>
-          <ellipse cx="130" cy="174" rx="58" ry="9" fill="rgba(0,0,0,0.16)"/>
-          <circle cx="130" cy="98" r="66" fill="url(#rishtonPlate)" stroke="#0F3742" stroke-width="2"/>
-          <circle cx="130" cy="98" r="53" stroke="#E8DFC5" stroke-width="1.5"/>
-          <circle cx="130" cy="98" r="38" fill="#F4EFE2" stroke="#185C6B" stroke-width="1.8"/>
-          <path d="M130 68C138 82 146 88 160 98C146 108 138 114 130 128C122 114 114 108 100 98C114 88 122 82 130 68Z" fill="#2A7E90" opacity="0.85"/>
-          <circle cx="130" cy="98" r="9" fill="#C79846"/>
+          <ellipse cx="130" cy="176" rx="64" ry="11" fill="rgba(0,0,0,0.28)"/>
+          <circle cx="130" cy="98" r="68" fill="url(#rishtonPlate)" stroke="#0D313B" stroke-width="2.2"/>
+          <circle cx="130" cy="98" r="56" stroke="#E8DFC5" stroke-width="1.6" stroke-dasharray="2 3"/>
+          <circle cx="130" cy="98" r="40" fill="#F5F0E3" stroke="#185C6B" stroke-width="2"/>
+          <path d="M130 64C138 78 148 88 164 98C148 108 138 118 130 132C122 118 112 108 96 98C112 88 122 78 130 64Z" fill="#227182"/>
+          <path d="M106 74C118 82 122 86 130 98C122 110 118 114 106 122C112 110 112 86 106 74Z" fill="#174D5B" opacity="0.7"/>
+          <path d="M154 74C142 82 138 86 130 98C138 110 142 114 154 122C148 110 148 86 154 74Z" fill="#174D5B" opacity="0.7"/>
+          <circle cx="130" cy="98" r="10" fill="#C99944" stroke="#F5F0E3" stroke-width="1.5"/>
+          <circle cx="130" cy="98" r="68" fill="url(#glazeShine)"/>
         </svg>`,
       jewelry: `
         <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -504,6 +608,7 @@
       id: "meros-1",
       category: "ceramics",
       art: "ewer",
+      imageUrl: "images/ewer.jpg",
       price: 480,
       featured: true,
       createdAt: 1001,
@@ -537,6 +642,7 @@
       id: "meros-2",
       category: "coins",
       art: "coin",
+      imageUrl: "images/coin.jpg",
       price: 290,
       featured: true,
       createdAt: 1002,
@@ -603,6 +709,7 @@
       id: "meros-4",
       category: "jewelry",
       art: "jewelry",
+      imageUrl: "images/jewelry.jpg",
       price: 360,
       featured: true,
       createdAt: 1004,
@@ -636,6 +743,7 @@
       id: "meros-5",
       category: "manuscripts",
       art: "manuscript",
+      imageUrl: "images/manuscript.jpg",
       price: 750,
       featured: true,
       createdAt: 1005,
@@ -669,6 +777,7 @@
       id: "meros-6",
       category: "watches",
       art: "watch",
+      imageUrl: "images/watch.jpg",
       price: 410,
       featured: false,
       createdAt: 1006,
@@ -710,6 +819,8 @@
     sort: "featured",
     cart: loadJSON(STORAGE_KEYS.cart, []),
     userItems: loadJSON(STORAGE_KEYS.userItems, []),
+    users: loadJSON(STORAGE_KEYS.users, []),
+    currentUser: loadJSON(STORAGE_KEYS.currentUser, null),
     activeModalItemId: null,
     pendingImageDataUrl: null,
   };
@@ -807,6 +918,29 @@
     clearUserListingsBtn: document.getElementById("clearUserListingsBtn"),
     mobileMenuBtn: document.getElementById("mobileMenuBtn"),
     mobileNav: document.getElementById("mobileNav"),
+    openAuthBtn: document.getElementById("openAuthBtn"),
+    authAvatar: document.getElementById("authAvatar"),
+    authBtnLabel: document.getElementById("authBtnLabel"),
+    mobileAuthBtn: document.getElementById("mobileAuthBtn"),
+    authModal: document.getElementById("authModal"),
+    closeAuthBtn: document.getElementById("closeAuthBtn"),
+    authLoggedInView: document.getElementById("authLoggedInView"),
+    authFormsView: document.getElementById("authFormsView"),
+    profileInitial: document.getElementById("profileInitial"),
+    profileName: document.getElementById("profileName"),
+    profileContact: document.getElementById("profileContact"),
+    profileRole: document.getElementById("profileRole"),
+    continueAppBtn: document.getElementById("continueAppBtn"),
+    logoutBtn: document.getElementById("logoutBtn"),
+    registerForm: document.getElementById("registerForm"),
+    regName: document.getElementById("regName"),
+    regContact: document.getElementById("regContact"),
+    regPassword: document.getElementById("regPassword"),
+    regRole: document.getElementById("regRole"),
+    loginForm: document.getElementById("loginForm"),
+    loginContact: document.getElementById("loginContact"),
+    loginPassword: document.getElementById("loginPassword"),
+    guestSkipBtn: document.getElementById("guestSkipBtn"),
     toast: document.getElementById("toast"),
     yearNow: document.getElementById("yearNow"),
   };
@@ -841,6 +975,7 @@
     renderCatalog();
     renderCart();
     renderUserListingsBanner();
+    updateAuthUI();
     if (state.activeModalItemId) {
       openItemModal(state.activeModalItemId);
     }
@@ -882,8 +1017,9 @@
   }
 
   function renderItemMedia(item) {
-    if (item.imageDataUrl) {
-      return `<img src="${item.imageDataUrl}" alt="${escapeHtml(getLocalizedField(item.title))}" />`;
+    const src = item.imageDataUrl || item.imageUrl;
+    if (src) {
+      return `<img src="${escapeHtml(src)}" alt="${escapeHtml(getLocalizedField(item.title))}" />`;
     }
     return getArtifactSVG(item.art || mapCategoryToArt(item.category));
   }
@@ -1146,6 +1282,166 @@
   }
 
   /* ------------------------------------------------------------------------
+     Authentication (Registration & Login)
+     ------------------------------------------------------------------------ */
+  function getRoleLabel(role) {
+    const map = {
+      both: "roleBoth",
+      buyer: "roleBuyer",
+      seller: "roleSeller",
+    };
+    return t(map[role] || "roleBoth");
+  }
+
+  function updateAuthUI() {
+    const user = state.currentUser;
+    if (user) {
+      const initial = (user.name || "M").trim().charAt(0).toUpperCase();
+      const firstName = (user.name || "").trim().split(/\s+/)[0];
+      els.openAuthBtn.classList.add("logged-in");
+      els.authAvatar.textContent = initial;
+      els.authBtnLabel.textContent = firstName || t("authNavBtn");
+      els.mobileAuthBtn.textContent = `${user.name} (${getRoleLabel(user.role)})`;
+
+      els.authLoggedInView.hidden = false;
+      els.authFormsView.hidden = true;
+      els.profileInitial.textContent = initial;
+      els.profileName.textContent = user.name;
+      els.profileContact.textContent = user.contact;
+      els.profileRole.textContent = getRoleLabel(user.role);
+
+      if (!els.sellContact.value) els.sellContact.value = user.contact;
+      if (!els.buyerName.value) els.buyerName.value = user.name;
+      if (!els.buyerPhone.value) els.buyerPhone.value = user.contact;
+    } else {
+      els.openAuthBtn.classList.remove("logged-in");
+      els.authAvatar.innerHTML = `
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 20c1.7-3.4 4.5-5 7.5-5s5.8 1.6 7.5 5" />
+        </svg>
+      `;
+      els.authBtnLabel.textContent = t("authNavBtn");
+      els.mobileAuthBtn.textContent = t("authNavBtn");
+      els.authLoggedInView.hidden = true;
+      els.authFormsView.hidden = false;
+    }
+  }
+
+  function switchAuthTab(tabName) {
+    document.querySelectorAll(".auth-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.authTab === tabName);
+    });
+    els.registerForm.hidden = tabName !== "register";
+    els.loginForm.hidden = tabName !== "login";
+  }
+
+  function openAuthModal(defaultTab = "register") {
+    updateAuthUI();
+    if (!state.currentUser) {
+      switchAuthTab(defaultTab);
+    }
+    els.authModal.hidden = false;
+  }
+
+  function closeAuthModal() {
+    els.authModal.hidden = true;
+    try {
+      sessionStorage.setItem(STORAGE_KEYS.authSeen, "1");
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const name = els.regName.value.trim();
+    const contact = els.regContact.value.trim();
+    const password = els.regPassword.value;
+    const role = els.regRole.value;
+
+    if (!name || !contact || !password) {
+      showToast(t("toastRegRequired"));
+      return;
+    }
+    if (password.length < 4) {
+      showToast(t("toastRegPassShort"));
+      return;
+    }
+
+    const exists = state.users.some(
+      (u) => u.contact.toLowerCase() === contact.toLowerCase()
+    );
+    if (exists) {
+      showToast(t("toastRegExists"));
+      switchAuthTab("login");
+      els.loginContact.value = contact;
+      return;
+    }
+
+    const newUser = {
+      id: `u-${Date.now()}`,
+      name,
+      contact,
+      password,
+      role,
+    };
+
+    state.users.push(newUser);
+    state.currentUser = {
+      id: newUser.id,
+      name: newUser.name,
+      contact: newUser.contact,
+      role: newUser.role,
+    };
+    saveJSON(STORAGE_KEYS.users, state.users);
+    saveJSON(STORAGE_KEYS.currentUser, state.currentUser);
+
+    els.registerForm.reset();
+    updateAuthUI();
+    closeAuthModal();
+    showToast(t("toastRegSuccess"));
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const contact = els.loginContact.value.trim();
+    const password = els.loginPassword.value;
+
+    const match = state.users.find(
+      (u) =>
+        u.contact.toLowerCase() === contact.toLowerCase() &&
+        u.password === password
+    );
+
+    if (!match) {
+      showToast(t("toastLoginInvalid"));
+      return;
+    }
+
+    state.currentUser = {
+      id: match.id,
+      name: match.name,
+      contact: match.contact,
+      role: match.role,
+    };
+    saveJSON(STORAGE_KEYS.currentUser, state.currentUser);
+
+    els.loginForm.reset();
+    updateAuthUI();
+    closeAuthModal();
+    showToast(t("toastLoginSuccess"));
+  }
+
+  function handleLogout() {
+    state.currentUser = null;
+    saveJSON(STORAGE_KEYS.currentUser, null);
+    updateAuthUI();
+    closeAuthModal();
+    showToast(t("toastLogoutSuccess"));
+  }
+
+  /* ------------------------------------------------------------------------
      Helpers
      ------------------------------------------------------------------------ */
   let toastTimer = null;
@@ -1300,20 +1596,45 @@
       });
     });
 
+    // Auth Modal Events
+    els.openAuthBtn.addEventListener("click", () => openAuthModal("register"));
+    els.mobileAuthBtn.addEventListener("click", () => {
+      els.mobileNav.hidden = true;
+      els.mobileMenuBtn.setAttribute("aria-expanded", "false");
+      openAuthModal("register");
+    });
+    els.closeAuthBtn.addEventListener("click", closeAuthModal);
+    els.guestSkipBtn.addEventListener("click", closeAuthModal);
+    els.continueAppBtn.addEventListener("click", closeAuthModal);
+    els.authModal.addEventListener("click", (e) => {
+      if (e.target === els.authModal) closeAuthModal();
+    });
+    document.querySelectorAll(".auth-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchAuthTab(tab.dataset.authTab));
+    });
+    els.registerForm.addEventListener("submit", handleRegister);
+    els.loginForm.addEventListener("submit", handleLogin);
+    els.logoutBtn.addEventListener("click", handleLogout);
+
     // ESC closes modals/drawers
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeItemModal();
         closeCart();
+        closeAuthModal();
       }
     });
   }
 
   function init() {
     els.yearNow.textContent = String(new Date().getFullYear());
-    els.heroShowcaseArt.innerHTML = getArtifactSVG("ewer");
+    els.heroShowcaseArt.innerHTML = renderItemMedia(DEFAULT_ITEMS[0]);
     bindEvents();
     applyTranslations();
+
+    if (!state.currentUser && !sessionStorage.getItem(STORAGE_KEYS.authSeen)) {
+      openAuthModal("register");
+    }
   }
 
   init();
