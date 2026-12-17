@@ -498,6 +498,9 @@
             <button type="button" class="btn btn-gold btn-full" id="modalAddToCartBtn" data-i18n="addToCart">
               Savatchaga qo‘shish
             </button>
+            <button type="button" class="btn btn-outline btn-full" id="modalCertBtn" data-i18n="viewCertificate">
+              QR Sertifikat / PDF
+            </button>
           </div>
         </div>
       </div>
@@ -628,9 +631,78 @@
     </div>
   </div>
 
+  <!-- Authenticity Certificate Modal -->
+  <div class="modal-backdrop" id="certModal" hidden role="dialog" aria-modal="true" aria-labelledby="certDocTitle">
+    <div class="modal-dialog cert-dialog">
+      <button type="button" class="modal-close no-print" id="closeCertBtn" aria-label="Close">×</button>
+
+      <div class="cert-sheet" id="certPrintArea">
+        <div class="cert-border-inner">
+          <div class="cert-top">
+            <div class="cert-brand">
+              <span class="brand-emblem" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+                  <rect x="3" y="3" width="34" height="34" rx="8" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M20 7L29 20L20 33L11 20L20 7Z" stroke="currentColor" stroke-width="1.5" />
+                  <circle cx="20" cy="20" r="3.2" fill="currentColor" />
+                </svg>
+              </span>
+              <div>
+                <div class="cert-brand-name">MEROS</div>
+                <div class="cert-brand-sub" data-i18n="certGallerySub">Tarixiy va madaniy meros galereyasi</div>
+              </div>
+            </div>
+            <div class="cert-id-box">
+              <span data-i18n="certIdLabel">Sertifikat №</span>
+              <strong id="certNumber">MRS-0001</strong>
+            </div>
+          </div>
+
+          <h2 class="cert-heading" id="certDocTitle" data-i18n="certHeading">HAQIQIYLIK SERTIFIKATI</h2>
+          <p class="cert-lead" data-i18n="certLead">
+            Ushbu hujjat quyidagi tarixiy eksponatning Meros platformasi katalogida ro‘yxatga olinganligini tasdiqlaydi.
+          </p>
+
+          <div class="cert-body-grid">
+            <div class="cert-media" id="certMedia"></div>
+            <div class="cert-info">
+              <h3 class="cert-item-title" id="certItemTitle"></h3>
+              <dl class="cert-specs" id="certSpecs"></dl>
+            </div>
+          </div>
+
+          <div class="cert-bottom">
+            <div class="cert-seal-block">
+              <div class="cert-seal">
+                <span>MEROS</span>
+                <small data-i18n="certVerifiedSeal">TASDIQLANGAN</small>
+              </div>
+              <div class="cert-date-wrap">
+                <span data-i18n="certDateLabel">Berilgan sana:</span>
+                <strong id="certDate"></strong>
+              </div>
+            </div>
+
+            <div class="cert-qr-box">
+              <div id="certQrCode" class="cert-qr-svg" aria-label="QR Code"></div>
+              <span class="cert-qr-caption" data-i18n="certQrHint">Tekshirish uchun skanerlang</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-actions no-print">
+        <button type="button" class="btn btn-gold btn-full" id="printCertBtn" data-i18n="printCertBtn">
+          Chop etish / PDF saqlash
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="app.js"></script>
 </body>
 

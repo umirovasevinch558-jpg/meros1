@@ -172,6 +172,19 @@
       toastLoginInvalid: "Telefon/email yoki parol noto‘g‘ri",
       toastLoginSuccess: "Xush kelibsiz! Tizimga kirdingiz.",
       toastLogoutSuccess: "Hisobingizdan chiqdingiz",
+      viewCertificate: "QR Sertifikat / PDF",
+      certGallerySub: "Tarixiy va madaniy meros galereyasi",
+      certIdLabel: "Sertifikat №",
+      certHeading: "HAQIQIYLIK SERTIFIKATI",
+      certLead:
+        "Ushbu hujjat quyidagi tarixiy eksponatning Meros platformasi katalogida ro‘yxatga olinganligini tasdiqlaydi.",
+      certVerifiedSeal: "TASDIQLANGAN",
+      certDateLabel: "Berilgan sana:",
+      certQrHint: "Tekshirish uchun skanerlang",
+      printCertBtn: "Chop etish / PDF saqlash",
+      certStatusLabel: "Maqom",
+      certStatusVerified: "Ekspert tasdiqlagan",
+      certStatusPending: "Dastlabki ro‘yxat (tekshiruvda)",
     },
     ru: {
       brandTag: "Маркетплейс исторических ценностей",
@@ -326,6 +339,19 @@
       toastLoginInvalid: "Неверный телефон/email или пароль",
       toastLoginSuccess: "Добро пожаловать! Вы вошли в систему.",
       toastLogoutSuccess: "Вы вышли из аккаунта",
+      viewCertificate: "QR Сертификат / PDF",
+      certGallerySub: "Галерея исторического и культурного наследия",
+      certIdLabel: "Сертификат №",
+      certHeading: "СЕРТИФИКАТ ПОДЛИННОСТИ",
+      certLead:
+        "Настоящий документ подтверждает регистрацию следующего исторического экспоната в каталоге платформы Meros.",
+      certVerifiedSeal: "ПОДТВЕРЖДЕНО",
+      certDateLabel: "Дата выдачи:",
+      certQrHint: "Сканируйте для проверки",
+      printCertBtn: "Печать / Сохранить PDF",
+      certStatusLabel: "Статус",
+      certStatusVerified: "Проверено экспертом",
+      certStatusPending: "Предварительная регистрация",
     },
     en: {
       brandTag: "Historical Heritage Marketplace",
@@ -480,6 +506,19 @@
       toastLoginInvalid: "Incorrect phone/email or password",
       toastLoginSuccess: "Welcome back! You are signed in.",
       toastLogoutSuccess: "You have signed out",
+      viewCertificate: "QR Certificate / PDF",
+      certGallerySub: "Historical & Cultural Heritage Gallery",
+      certIdLabel: "Certificate No.",
+      certHeading: "CERTIFICATE OF AUTHENTICITY",
+      certLead:
+        "This document certifies that the following historical artifact is registered in the Meros marketplace catalog.",
+      certVerifiedSeal: "VERIFIED",
+      certDateLabel: "Issue Date:",
+      certQrHint: "Scan to verify",
+      printCertBtn: "Print / Save as PDF",
+      certStatusLabel: "Status",
+      certStatusVerified: "Expert Verified",
+      certStatusPending: "Initial Listing (Pending Review)",
     },
   };
 
@@ -822,6 +861,7 @@
     users: loadJSON(STORAGE_KEYS.users, []),
     currentUser: loadJSON(STORAGE_KEYS.currentUser, null),
     activeModalItemId: null,
+    activeCertItemId: null,
     pendingImageDataUrl: null,
   };
 
@@ -902,6 +942,16 @@
     modalDesc: document.getElementById("modalDesc"),
     modalSpecs: document.getElementById("modalSpecs"),
     modalAddToCartBtn: document.getElementById("modalAddToCartBtn"),
+    modalCertBtn: document.getElementById("modalCertBtn"),
+    certModal: document.getElementById("certModal"),
+    closeCertBtn: document.getElementById("closeCertBtn"),
+    certNumber: document.getElementById("certNumber"),
+    certMedia: document.getElementById("certMedia"),
+    certItemTitle: document.getElementById("certItemTitle"),
+    certSpecs: document.getElementById("certSpecs"),
+    certDate: document.getElementById("certDate"),
+    certQrCode: document.getElementById("certQrCode"),
+    printCertBtn: document.getElementById("printCertBtn"),
     sellForm: document.getElementById("sellForm"),
     sellName: document.getElementById("sellName"),
     sellCategory: document.getElementById("sellCategory"),
@@ -978,6 +1028,9 @@
     updateAuthUI();
     if (state.activeModalItemId) {
       openItemModal(state.activeModalItemId);
+    }
+    if (state.activeCertItemId) {
+      openCertificateModal(state.activeCertItemId);
     }
   }
 
@@ -1442,6 +1495,83 @@
   }
 
   /* ------------------------------------------------------------------------
+     Authenticity Certificate & Scannable QR Code
+     ------------------------------------------------------------------------ */
+  function buildQrFallbackSvg(seedText) {
+    let hash = 0;
+    for (let i = 0; i < seedText.length; i += 1) {
+      hash = (hash * 31 + seedText.charCodeAt(i)) >>> 0;
+    }
+    let cells = "";
+    const size = 7;
+    for (let r = 0; r < size; r += 1) {
+      for (let c = 0; c < size; c += 1) {
+        const isCorner = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
+        const bit = ((hash >> ((r * size + c) % 24)) & 1) === 1;
+        if (isCorner || bit) {
+          cells += `<rect x="${c * 10 + 5}" y="${r * 10 + 5}" width="8" height="8" rx="1.5" fill="#18201c"/>`;
+        }
+      }
+    }
+    return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">${cells}</svg>`;
+  }
+
+  function renderQrSvg(urlText) {
+    if (typeof window.qrcode === "function") {
+      try {
+        const qr = window.qrcode(0, "M");
+        qr.addData(urlText);
+        qr.make();
+        return qr.createSvgTag({ scalable: true, margin: 1 });
+      } catch {
+        // Fallback below if library fails
+      }
+    }
+    return buildQrFallbackSvg(urlText);
+  }
+
+  function formatCertCode(itemId) {
+    const clean = String(itemId).replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+    return `MRS-${new Date().getFullYear()}-${clean.slice(-6).padStart(6, "0")}`;
+  }
+
+  function openCertificateModal(itemId) {
+    const item = getAllItems().find((entry) => entry.id === itemId);
+    if (!item) return;
+
+    state.activeCertItemId = itemId;
+    const certCode = formatCertCode(item.id);
+    const baseHref = window.location.href.split("?")[0].split("#")[0];
+    const verifyUrl = `${baseHref}?item=${encodeURIComponent(item.id)}`;
+
+    els.certNumber.textContent = certCode;
+    els.certMedia.innerHTML = renderItemMedia(item);
+    els.certItemTitle.textContent = getLocalizedField(item.title);
+    els.certDate.textContent = new Date().toLocaleDateString(
+      state.lang === "ru" ? "ru-RU" : state.lang === "en" ? "en-US" : "uz-UZ"
+    );
+
+    const statusLabel = item.isUserListing
+      ? t("certStatusPending")
+      : t("certStatusVerified");
+
+    els.certSpecs.innerHTML = `
+      <div><dt>${escapeHtml(t("specCategory"))}</dt><dd>${escapeHtml(getCategoryLabel(item.category))}</dd></div>
+      <div><dt>${escapeHtml(t("specEra"))}</dt><dd>${escapeHtml(getLocalizedField(item.era))}</dd></div>
+      <div><dt>${escapeHtml(t("specCondition"))}</dt><dd>${escapeHtml(getLocalizedField(item.condition))}</dd></div>
+      <div><dt>${escapeHtml(t("certStatusLabel"))}</dt><dd>${escapeHtml(statusLabel)}</dd></div>
+    `;
+
+    els.certQrCode.innerHTML = renderQrSvg(verifyUrl);
+    els.certModal.hidden = false;
+  }
+
+  function closeCertificateModal() {
+    state.activeCertItemId = null;
+    els.certModal.hidden = true;
+  }
+
+  /* ------------------------------------------------------------------------
      Helpers
      ------------------------------------------------------------------------ */
   let toastTimer = null;
@@ -1531,6 +1661,20 @@
         closeItemModal();
       }
     });
+    els.modalCertBtn.addEventListener("click", () => {
+      if (state.activeModalItemId) {
+        const id = state.activeModalItemId;
+        closeItemModal();
+        openCertificateModal(id);
+      }
+    });
+
+    // Certificate Modal Events
+    els.closeCertBtn.addEventListener("click", closeCertificateModal);
+    els.certModal.addEventListener("click", (e) => {
+      if (e.target === els.certModal) closeCertificateModal();
+    });
+    els.printCertBtn.addEventListener("click", () => window.print());
 
     // Cart Drawer
     els.openCartBtn.addEventListener("click", openCart);
@@ -1620,6 +1764,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeItemModal();
+        closeCertificateModal();
         closeCart();
         closeAuthModal();
       }
@@ -1631,6 +1776,13 @@
     els.heroShowcaseArt.innerHTML = renderItemMedia(DEFAULT_ITEMS[0]);
     bindEvents();
     applyTranslations();
+
+    const params = new URLSearchParams(window.location.search);
+    const linkedItemId = params.get("item");
+    if (linkedItemId && getAllItems().some((entry) => entry.id === linkedItemId)) {
+      openItemModal(linkedItemId);
+      return;
+    }
 
     if (!state.currentUser && !sessionStorage.getItem(STORAGE_KEYS.authSeen)) {
       openAuthModal("register");

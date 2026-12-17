@@ -1597,6 +1597,266 @@ textarea {
   gap: 0.65rem;
 }
 
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   Authenticity Certificate Modal & Print Sheet
+   ========================================================================== */
+.cert-dialog {
+  width: min(740px, 100%);
+  padding: 1.6rem;
+}
+
+.cert-sheet {
+  background: #fbf7ee;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 0.55rem;
+  color: var(--text);
+}
+
+.cert-border-inner {
+  border: 1px dashed rgba(181, 137, 56, 0.75);
+  border-radius: 10px;
+  padding: 1.6rem;
+}
+
+.cert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--surface-border);
+  margin-bottom: 1.15rem;
+}
+
+.cert-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.cert-brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.cert-brand-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.cert-id-box {
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cert-id-box strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--emerald);
+  letter-spacing: 0.04em;
+}
+
+.cert-heading {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--emerald);
+  margin: 0 0 0.45rem;
+}
+
+.cert-lead {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin: 0 auto 1.35rem;
+}
+
+.cert-body-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.35rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.cert-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  background: #1f1913;
+  display: grid;
+  place-items: center;
+}
+
+.cert-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cert-media svg {
+  width: 100%;
+  height: 100%;
+  max-height: 165px;
+  padding: 0.8rem;
+}
+
+.cert-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+.cert-specs {
+  margin: 0;
+  border-top: 1px solid var(--surface-border);
+}
+
+.cert-specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--surface-border);
+  font-size: 0.83rem;
+}
+
+.cert-specs dt {
+  color: var(--text-muted);
+}
+
+.cert-specs dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.cert-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.cert-seal-block {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cert-seal {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px double var(--emerald);
+  background: rgba(32, 69, 55, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--emerald);
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+}
+
+.cert-seal span {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+}
+
+.cert-seal small {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.cert-date-wrap {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.cert-date-wrap strong {
+  display: block;
+  color: var(--text);
+  margin-top: 0.15rem;
+}
+
+.cert-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.cert-qr-svg {
+  width: 84px;
+  height: 84px;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.cert-qr-svg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cert-qr-caption {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cert-actions {
+  margin-top: 1.15rem;
+}
+
+@media print {
+  body > *:not(#certModal) {
+    display: none !important;
+  }
+
+  #certModal {
+    position: static !important;
+    background: #fff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .cert-dialog {
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
 /* ==========================================================================
    Toast
    ========================================================================== */
@@ -1642,6 +1902,11 @@ textarea {
   .cart-label,
   .auth-trigger {
     display: none;
+  }
+
+  .modal-actions,
+  .cert-body-grid {
+    grid-template-columns: 1fr;
   }
 
   .mobile-menu-btn {
